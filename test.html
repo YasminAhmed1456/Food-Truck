@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Restaurant Website</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation with Icons -->
+    <nav class="navigation-bar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <img src="./images/logo-regular-free-img.png" alt="Logo">
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#home" onclick="scrollToSection('home')"><i class="fas fa-home"></i> Home</a></li>
+                <li><a href="#menu" onclick="scrollToSection('menu')"><i class="fas fa-utensils"></i> Menu</a></li>
+                <li><a href="#about" onclick="scrollToSection('about')"><i class="fas fa-info-circle"></i> About</a></li>
+                <li><a href="#contact" onclick="scrollToSection('contact')"><i class="fas fa-phone"></i> Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Home Section -->
+    <section id="home" class="section home-section">
+        <div class="home-content">
+            <h1>Welcome to Our Restaurant</h1>
+            <p>Experience the finest dining with authentic flavors</p>
+            <button class="cta-button">Explore Menu</button>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section id="menu" class="section menu-section">
+        <div class="container">
+            <h2>Our Menu</h2>
+            <div class="menu-grid">
+                <div class="menu-item">
+                    <img src="./images/menu-01-free-img.jpg" alt="Menu Item 1">
+                    <h3>Special Dish 1</h3>
+                    <p>Delicious and fresh ingredients</p>
+                </div>
+                <div class="menu-item">
+                    <img src="./images/menu-02-free-img.jpg" alt="Menu Item 2">
+                    <h3>Special Dish 2</h3>
+                    <p>Traditional recipes with modern twist</p>
+                </div>
+                <div class="menu-item">
+                    <img src="./images/menu-03-free-img.jpg" alt="Menu Item 3">
+                    <h3>Special Dish 3</h3>
+                    <p>Chef's recommended specialty</p>
+                </div>
+                <div class="menu-item">
+                    <img src="./images/menu-04-free-img.jpg" alt="Menu Item 4">
+                    <h3>Special Dish 4</h3>
+                    <p>Fresh and organic ingredients</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section about-section">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-text">
+                    <h2>About Us</h2>
+                    <p>We are a family-owned restaurant dedicated to serving authentic and delicious food. Our passion for cooking and commitment to quality ingredients makes every dish special.</p>
+                    <p>Visit us for an unforgettable dining experience with friends and family.</p>
+                </div>
+                <div class="about-image">
+                    <img src="./images/about-01-free-img.jpg" alt="About Us">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section contact-section">
+        <div class="container">
+            <h2>Contact Us</h2>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <h3>Address</h3>
+                        <p>123 Restaurant Street, Food City, FC 12345</p>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-phone"></i>
+                        <h3>Phone</h3>
+                        <p>+1 (555) 123-4567</p>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <h3>Email</h3>
+                        <p>info@restaurant.com</p>
+                    </div>
+                </div>
+                <div class="contact-form">
+                    <form>
+                        <input type="text" placeholder="Your Name" required>
+                        <input type="email" placeholder="Your Email" required>
+                        <textarea placeholder="Your Message" rows="5" required></textarea>
+                        <button type="submit">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Smooth scrolling function
+        function scrollToSection(sectionId) {
+            const section = document.getElementById(sectionId);
+            if (section) {
+                section.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+            }
+        }
+
+        // Add active class to navigation items
+        window.addEventListener('scroll', function() {
+            const sections = document.querySelectorAll('.section');
+            const navLinks = document.querySelectorAll('.nav-menu a');
+            
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (pageYOffset >= sectionTop - 200) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === '#' + current) {
+                    link.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
